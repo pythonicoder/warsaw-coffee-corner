@@ -3,9 +3,9 @@ import { Clock, MapPin, Phone, Star, X, Coffee, Music, Users } from "lucide-reac
 import { business, images, menuCategories, nav, rating } from "@/content/site";
 
 const btnPrimary =
-  "inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 font-medium text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex items-center justify-center rounded-full bg-primary px-5 py-3.5 font-medium text-primary-foreground sm:px-7 transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const btnGhost =
-  "inline-flex items-center justify-center rounded-full border border-foreground/25 px-7 py-3.5 font-medium text-foreground transition hover:bg-foreground/5";
+  "inline-flex items-center justify-center rounded-full border border-foreground/25 px-5 py-3.5 font-medium text-foreground transition sm:px-7 hover:bg-foreground/5";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent-foreground">{children}</p>;
@@ -13,19 +13,19 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export function Hero() {
   return (
-    <section id="top" className="relative pt-24 md:pt-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 md:grid-cols-12 md:pb-24">
+    <section id="top" className="relative pt-20 md:pt-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-14 md:grid-cols-12 md:pb-24">
         <div className="md:col-span-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <Eyebrow>Kawiarnia · Warszawa, Praga</Eyebrow>
-          <h1 className="font-display text-5xl leading-[1.02] text-foreground md:text-7xl">
+          <h1 className="font-display text-[2.6rem] leading-[1.05] text-foreground sm:text-5xl md:text-7xl">
             Mała chwila. Dobra kawa. <em className="text-primary">No i co?</em>
           </h1>
           <p className="mt-6 max-w-md text-lg text-muted-foreground">
             Przyjdź na ulubioną kawę, coś słodkiego i chwilę odpoczynku w sercu warszawskiej Pragi.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
             <a href="#kontakt" className={btnPrimary}>Znajdź nas</a>
-            <a href="#menu" className={btnGhost}>Poznaj nasze menu</a>
+            <a href="#menu" className={btnGhost}>Poznaj menu</a>
           </div>
         </div>
         <div className="md:col-span-6">
@@ -36,7 +36,7 @@ export function Hero() {
               width={images.hero.w}
               height={images.hero.h}
               fetchPriority="high"
-              className="aspect-[4/5] w-full rounded-[2rem] object-cover md:aspect-[5/6]"
+              className="aspect-[4/3] w-full rounded-[1.5rem] object-cover sm:aspect-[4/5] md:aspect-[5/6] md:rounded-[2rem]"
             />
             <div className="absolute -bottom-5 left-5 rounded-2xl bg-card px-5 py-4 shadow-lg">
               <p className="text-xs uppercase tracking-widest text-muted-foreground">Znajdziesz nas</p>
@@ -56,7 +56,7 @@ export function About() {
     { icon: Music, t: "Spokojny klimat", d: "Przyjemna muzyka, ciepłe światło i miejsce, by po prostu posiedzieć." },
   ];
   return (
-    <section id="o-nas" className="scroll-mt-20 bg-secondary py-20 md:py-28">
+    <section id="o-nas" className="scroll-mt-16 md:scroll-mt-20 bg-secondary py-16 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-12">
         <div className="md:col-span-5">
           <Eyebrow>O nas</Eyebrow>
@@ -68,12 +68,14 @@ export function About() {
             umawiasz się z przyjaciółmi albo zostajesz na dłużej z książką czy laptopem — każdy powód jest dobry.
             Bez rezerwacji i bez pośpiechu.
           </p>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-3">
+          <ul className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-8">
             {points.map(({ icon: Icon, t, d }) => (
-              <li key={t}>
-                <Icon className="h-6 w-6 text-primary" aria-hidden />
-                <h3 className="mt-3 font-display text-xl text-foreground">{t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+              <li key={t} className="flex gap-4 sm:block">
+                <Icon className="mt-1 h-6 w-6 shrink-0 text-primary sm:mt-0" aria-hidden />
+                <div>
+                <h3 className="sm:mt-3 font-display text-xl text-foreground">{t}</h3>
+                <p className="mt-1 text-sm text-muted-foreground sm:mt-2">{d}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -85,16 +87,16 @@ export function About() {
 
 export function MenuSection() {
   return (
-    <section id="menu" className="scroll-mt-20 py-20 md:py-28">
+    <section id="menu" className="scroll-mt-16 md:scroll-mt-20 py-16 md:py-28">
       <div className="mx-auto max-w-4xl px-5">
         <div className="text-center">
           <Eyebrow>Menu</Eyebrow>
           <h2 className="font-display text-4xl text-foreground md:text-5xl">Coś dobrego na dziś</h2>
         </div>
         {/* PROVISIONAL: categories only — edit menuCategories in src/content/site.ts */}
-        <ol className="mt-14 divide-y divide-border border-y border-border">
+        <ol className="mt-10 divide-y md:mt-14 divide-border border-y border-border">
           {menuCategories.map((c, i) => (
-            <li key={c.name} className="grid gap-2 py-7 sm:grid-cols-[4rem_1fr_2fr] sm:items-baseline">
+            <li key={c.name} className="grid gap-2 py-6 sm:grid-cols-[4rem_1fr_2fr] md:py-7 sm:items-baseline">
               <span className="font-display text-sm italic text-accent-foreground">0{i + 1}</span>
               <h3 className="font-display text-2xl text-foreground md:text-3xl">{c.name}</h3>
               <p className="text-muted-foreground">{c.note}</p>
@@ -112,20 +114,20 @@ export function MenuSection() {
 export function Gallery() {
   const [active, setActive] = useState<number | null>(null);
   const g = images.gallery;
-  const layout = ["md:row-span-2", "md:col-span-2", "", ""];
+  const layout = ["md:row-span-2", "md:col-span-2", "", "md:col-span-2"];
   return (
-    <section id="galeria" className="scroll-mt-20 bg-secondary py-20 md:py-28">
+    <section id="galeria" className="scroll-mt-16 md:scroll-mt-20 bg-secondary py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <Eyebrow>Galeria</Eyebrow>
         <h2 className="font-display text-4xl text-foreground md:text-5xl">Zatrzymaj się na chwilę</h2>
-        <div className="mt-12 grid auto-rows-[220px] grid-cols-2 gap-3 md:auto-rows-[260px] md:grid-cols-3 md:gap-4">
+        <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:auto-rows-[260px] md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0">
           {g.map((img, i) => (
             <button
               key={i}
               type="button"
               onClick={() => setActive(i)}
               aria-label={`Powiększ: ${img.alt}`}
-              className={`group overflow-hidden rounded-2xl ${layout[i]} ${i === 0 ? "row-span-2" : ""}`}
+              className={`group h-[60vh] max-h-[460px] w-[80%] shrink-0 snap-center overflow-hidden rounded-2xl md:h-auto md:max-h-none md:w-auto ${layout[i]}`}
             >
               <img
                 src={img.src}
@@ -138,7 +140,7 @@ export function Gallery() {
             </button>
           ))}
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">Zdjęcia poglądowe — wkrótce prawdziwe kadry z No i Co.</p>
+        <p className="mt-4 text-xs text-muted-foreground"><span className="md:hidden">Przesuń, aby zobaczyć więcej · </span>Zdjęcia poglądowe — wkrótce prawdziwe kadry z No i Co.</p>
       </div>
       {active !== null && g[active] && (
         <div
@@ -168,15 +170,15 @@ export function Gallery() {
 export function Impressions() {
   const themes = ["Miła obsługa", "Pyszna kawa", "Przytulna atmosfera"];
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-16 md:py-28">
       <div className="mx-auto max-w-4xl px-5 text-center">
         <h2 className="font-display text-4xl text-foreground md:text-5xl">Dlaczego chce się tu wracać?</h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
           Goście w recenzjach najczęściej wspominają trzy rzeczy:
         </p>
-        <ul className="mt-10 flex flex-wrap justify-center gap-3">
+        <ul className="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
           {themes.map((t) => (
-            <li key={t} className="rounded-full border border-border bg-card px-6 py-3 font-display text-xl italic text-foreground">
+            <li key={t} className="rounded-full border border-border bg-card px-5 py-2.5 font-display text-lg italic sm:px-6 sm:py-3 sm:text-xl text-foreground">
               {t}
             </li>
           ))}
@@ -205,7 +207,7 @@ export function Impressions() {
 
 export function Contact() {
   return (
-    <section id="kontakt" className="scroll-mt-20 bg-primary py-20 text-primary-foreground md:py-28">
+    <section id="kontakt" className="scroll-mt-16 md:scroll-mt-20 bg-primary py-20 text-primary-foreground md:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] opacity-80">Kontakt</p>
@@ -243,13 +245,13 @@ export function Contact() {
               </div>
             </div>
           </dl>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
             <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer"
-              className="rounded-full bg-background px-7 py-3.5 font-medium text-foreground hover:bg-background/90">
+              className="rounded-full bg-background px-5 py-3.5 text-center sm:px-7 font-medium text-foreground hover:bg-background/90">
               Wyznacz trasę
             </a>
             <a href={business.phoneHref}
-              className="rounded-full border border-primary-foreground/40 px-7 py-3.5 font-medium hover:bg-primary-foreground/10">
+              className="rounded-full border border-primary-foreground/40 px-5 py-3.5 text-center sm:px-7 font-medium hover:bg-primary-foreground/10">
               Zadzwoń
             </a>
           </div>
@@ -260,7 +262,7 @@ export function Contact() {
             src={business.mapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-[380px] w-full border-0 md:h-full md:min-h-[460px]"
+            className="h-[300px] w-full border-0 sm:h-[380px] md:h-full md:min-h-[460px]"
           />
         </div>
       </div>
@@ -270,7 +272,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="py-14">
+    <footer className="pb-28 pt-14 md:pb-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 md:flex-row md:justify-between">
         <div>
           <p className="font-display text-3xl italic text-foreground">No i Co</p>
@@ -281,7 +283,7 @@ export function Footer() {
           <a href={business.phoneHref} className="mt-1 block hover:text-foreground">{business.phoneDisplay}</a>
         </div>
         <nav aria-label="Stopka">
-          <ul className="flex gap-6 text-sm">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:flex">
             {nav.map((n) => (
               <li key={n.id}><a href={`#${n.id}`} className="text-foreground/80 hover:text-primary">{n.label}</a></li>
             ))}

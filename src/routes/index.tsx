@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/site/Header";
+import { Header, MobileActionBar } from "@/components/site/Header";
 import { About, Contact, Footer, Gallery, Hero, Impressions, MenuSection } from "@/components/site/Sections";
 import { business } from "@/content/site";
 
@@ -55,6 +55,7 @@ function Index() {
         <Contact />
       </main>
       <Footer />
+      <MobileActionBar />
     </>
   );
 }
