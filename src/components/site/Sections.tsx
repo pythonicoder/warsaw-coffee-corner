@@ -140,11 +140,11 @@ export function Gallery() {
         </div>
         <p className="mt-4 text-xs text-muted-foreground">Zdjęcia poglądowe — wkrótce prawdziwe kadry z No i Co.</p>
       </div>
-      {active !== null && (
+      {active !== null && g[active] && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={g[active].alt}
+          aria-label={g[active]!.alt}
           className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/90 p-4"
           onClick={() => setActive(null)}
           onKeyDown={(e) => e.key === "Escape" && setActive(null)}
@@ -158,7 +158,7 @@ export function Gallery() {
           >
             <X className="h-5 w-5" />
           </button>
-          <img src={g[active].src} alt={g[active].alt} className="max-h-[85vh] max-w-full rounded-xl object-contain" />
+          <img src={g[active]!.src} alt={g[active]!.alt} className="max-h-[85vh] max-w-full rounded-xl object-contain" />
         </div>
       )}
     </section>
