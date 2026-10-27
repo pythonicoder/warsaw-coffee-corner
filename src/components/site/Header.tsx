@@ -139,7 +139,7 @@ export function MobileActionBar() {
     let inContact = false;
     const update = () => setShow(window.scrollY > 500 && !inContact);
     const io = new IntersectionObserver(([e]) => {
-      inContact = e.isIntersecting;
+      inContact = !!e?.isIntersecting;
       update();
     });
     if (contact) io.observe(contact);
