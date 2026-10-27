@@ -85,31 +85,74 @@ export function About() {
   );
 }
 
+
 export function MenuSection() {
   return (
-    <section id="menu" className="scroll-mt-16 md:scroll-mt-20 py-16 md:py-28">
+    <section
+      id="menu"
+      className="scroll-mt-16 py-16 md:scroll-mt-20 md:py-28"
+    >
       <div className="mx-auto max-w-4xl px-5">
         <div className="text-center">
           <Eyebrow>Menu</Eyebrow>
-          <h2 className="font-display text-4xl text-foreground md:text-5xl">Coś dobrego na dziś</h2>
+          <h2 className="font-display text-4xl text-foreground md:text-5xl">
+            Coś dobrego na dziś
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            Kawa, coś pysznego i chwila dla siebie.
+          </p>
         </div>
-        {/* PROVISIONAL: categories only — edit menuCategories in src/content/site.ts */}
-        <ol className="mt-10 divide-y md:mt-14 divide-border border-y border-border">
-          {menuCategories.map((c, i) => (
-            <li key={c.name} className="grid gap-2 py-6 sm:grid-cols-[4rem_1fr_2fr] md:py-7 sm:items-baseline">
-              <span className="font-display text-sm italic text-accent-foreground">0{i + 1}</span>
-              <h3 className="font-display text-2xl text-foreground md:text-3xl">{c.name}</h3>
-              <p className="text-muted-foreground">{c.note}</p>
-            </li>
+
+        <div className="mt-10 space-y-10 md:mt-14 md:space-y-14">
+          {menuCategories.map((category, index) => (
+            <section key={category.name} className="scroll-mt-24">
+              <div className="mb-5 flex items-baseline gap-4 border-b border-border pb-3">
+                <span className="font-display text-sm italic text-accent-foreground">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display text-2xl text-foreground md:text-3xl">
+                  {category.name}
+                </h3>
+              </div>
+
+              <div className="divide-y divide-border/70">
+                {category.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className="flex items-start justify-between gap-4 py-3.5"
+                  >
+                    <div className="min-w-0">
+                      <h4 className="text-base font-medium text-foreground">
+                        {item.name}
+                      </h4>
+                      {item.description && (
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                          {item.description}
+                        </p>
+                      )}
+                    </div>
+
+                    {item.price && (
+                      <span className="shrink-0 whitespace-nowrap text-right text-sm font-medium tabular-nums text-foreground">
+                        {item.price}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
           ))}
-        </ol>
-        <p className="mt-8 text-center text-sm italic text-muted-foreground">
-          Pełne menu i aktualne ceny dostępne na miejscu.
+        </div>
+
+        <p className="mt-10 text-center text-sm italic text-muted-foreground">
+          Dostępność produktów może się zmieniać. Aktualne menu i ceny warto
+          potwierdzić bezpośrednio w kawiarni.
         </p>
       </div>
     </section>
   );
 }
+
 
 export function Gallery() {
   const [active, setActive] = useState<number | null>(null);
