@@ -1,24 +1,60 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Header } from "@/components/site/Header";
+import { About, Contact, Footer, Gallery, Hero, Impressions, MenuSection } from "@/components/site/Sections";
+import { business } from "@/content/site";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "No i Co — Kawiarnia na warszawskiej Pradze";
+const description =
+  "Odwiedź No i Co przy ul. Kamionkowskiej 19 w Warszawie. Wpadnij na kawę, cappuccino i chwilę odpoczynku w przyjaznej atmosferze.";
+
+// Verified facts only.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: business.name,
+  telephone: "+48221100583",
+  priceRange: business.priceRange,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.street,
+    postalCode: business.postal,
+    addressLocality: business.city,
+    addressCountry: "PL",
+  },
+};
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pl_PL" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded focus:bg-background focus:px-4 focus:py-2">
+        Przejdź do treści
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <About />
+        <MenuSection />
+        <Gallery />
+        <Impressions />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
