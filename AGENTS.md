@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Café content (business facts, menu, images, rating) lives in src/content/site.ts; components only render it, so the owner can update content in one place.
