@@ -1,24 +1,33 @@
 # Warsaw Coffee Corner
 
-Build a complete, polished, production-quality website for No i Co, an independent café in Warsaw, Poland, following the attached specification.
+A responsive website for No i Co, a café in Warsaw's Praga district.
+The site is in Polish and presents the café, its menu, a photo gallery
+and directions.
 
-This project was built with [Lovable](https://lovable.dev).
+![Home page](docs/screenshot.png)
 
-## Build with Lovable
+## Tech
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6af42e55-c86c-44eb-b2b4-5bd16678945d).
+React · TypeScript · TanStack Start · Tailwind CSS · Vite
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Run locally
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+git clone https://github.com/pythonicoder/warsaw-coffee-corner.git
+cd warsaw-coffee-corner
+npm install
 npm run dev
 ```
+
+Run the tests with `npm test`.
+
+## Editing content
+
+Business details, menu and images are in `src/content/site.ts`, so they
+can be updated without touching the layout.
+
+---
+
+Built with [Lovable](https://lovable.dev).
